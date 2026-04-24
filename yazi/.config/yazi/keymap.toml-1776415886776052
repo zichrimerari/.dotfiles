@@ -1,0 +1,63 @@
+# ~/.config/yazi/keymap.toml
+
+[manager]
+prepend_keymap = [
+    # --- Navigation ---
+    { on = ["h"],        run = "leave",                    desc = "Go to parent directory" },
+    { on = ["l"],        run = "open",                     desc = "Open file or enter directory" },
+    { on = ["g", "h"],   run = "cd ~",                     desc = "Go home" },
+    { on = ["g", "/"],   run = "cd /",                     desc = "Go to root" },
+    { on = ["g", "t"],   run = "cd /tmp",                  desc = "Go to /tmp" },
+
+    # --- Tabs ---
+    { on = ["t"],        run = "tab_create --current",     desc = "New tab (current dir)" },
+    { on = ["["],        run = "tab_switch -1 --relative", desc = "Previous tab" },
+    { on = ["]"],        run = "tab_switch  1 --relative", desc = "Next tab" },
+
+    # --- Selection ---
+    { on = ["<Space>"],  run = "select --state=none",      desc = "Toggle selection" },
+    { on = ["a"],        run = "select_all --state=true",  desc = "Select all" },
+    { on = ["A"],        run = "select_all --state=none",  desc = "Deselect all" },
+
+    # --- File operations ---
+    { on = ["r"],        run = "rename --cursor=before_ext", desc = "Rename (cursor before extension)" },
+    { on = ["d"],        run = "remove --permanently=false", desc = "Move to trash" },
+    { on = ["D"],        run = "remove --permanently=true",  desc = "Delete permanently" },
+    { on = ["p"],        run = "paste",                    desc = "Paste" },
+    { on = ["P"],        run = "paste --force",            desc = "Paste (overwrite)" },
+    { on = ["x"],        run = "cut",                      desc = "Cut" },
+    { on = ["c"],        run = "copy",                     desc = "Copy (yank)" },
+
+    # --- Copy paths ---
+    { on = ["y", "p"],   run = "copy path",                desc = "Copy absolute path" },
+    { on = ["y", "d"],   run = "copy dirname",             desc = "Copy directory path" },
+    { on = ["y", "f"],   run = "copy filename",            desc = "Copy filename" },
+    { on = ["y", "n"],   run = "copy stem",                desc = "Copy filename without extension" },
+
+    # --- Search & jump ---
+    { on = ["/"],        run = "find --smart",             desc = "Find in current dir" },
+    { on = ["n"],        run = "find_arrow",               desc = "Next search result" },
+    { on = ["N"],        run = "find_arrow --previous",    desc = "Previous search result" },
+    { on = ["z"],        run = "plugin zoxide",            desc = "Zoxide jump" },
+    { on = ["Z"],        run = "plugin zoxide --args='-i'", desc = "Zoxide interactive" },
+    { on = ["f"],        run = "plugin fzf",               desc = "Fuzzy find (fzf)" },
+
+    # --- Sorting ---
+    { on = ["s", "n"],   run = "sort name  --reverse=no",  desc = "Sort by name" },
+    { on = ["s", "N"],   run = "sort name  --reverse=yes", desc = "Sort by name (reversed)" },
+    { on = ["s", "m"],   run = "sort mtime --reverse=no",  desc = "Sort by modified time" },
+    { on = ["s", "M"],   run = "sort mtime --reverse=yes", desc = "Sort by modified time (reversed)" },
+    { on = ["s", "s"],   run = "sort size  --reverse=no",  desc = "Sort by size" },
+    { on = ["s", "S"],   run = "sort size  --reverse=yes", desc = "Sort by size (reversed)" },
+
+    # --- Misc ---
+    { on = ["."],        run = "hidden toggle",            desc = "Toggle hidden files" },
+    { on = ["~"],        run = "help",                     desc = "Open help" },
+    { on = ["<Esc>"],    run = "escape",                   desc = "Cancel / clear" },
+]
+
+[tasks]
+prepend_keymap = [
+    { on = ["<Esc>"], run = "close", desc = "Close task manager" },
+    { on = ["?"],     run = "help",  desc = "Open help" },
+]

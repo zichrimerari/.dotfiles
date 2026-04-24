@@ -1,0 +1,16 @@
+# ~/.config/yazi/keymap.toml
+
+[mgr]
+prepend_keymap = [
+    # Copy paths
+    { on = ["y", "p"], run = "copy path",     desc = "Copy absolute path" },
+    { on = ["y", "d"], run = "copy dirname",  desc = "Copy directory path" },
+    { on = ["y", "f"], run = "copy filename", desc = "Copy filename" },
+
+    # Zoxide
+    { on = ["z"],      run = "plugin zoxide",            desc = "Zoxide jump" },
+    { on = ["Z"],      run = "plugin zoxide --args='-i'", desc = "Zoxide interactive" },
+
+    # Hidden files
+    { on = ["."],      run = "hidden toggle", desc = "Toggle hidden files" },
+]

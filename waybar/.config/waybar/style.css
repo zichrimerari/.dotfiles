@@ -1,0 +1,60 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Iosevka Nerd Font","Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+}
+
+/* Islands */
+#workspaces,
+#clock,
+#cpu, #memory, #battery, #network, #pulseaudio {
+    background: #1e1e2e;
+    padding: 4px 12px;
+    margin: 6px 0;
+}
+
+/* Left island */
+#workspaces {
+    margin-left: 12px;
+    border-radius: 12px;
+}
+
+/* Center island */
+#clock {
+    border-radius: 12px;
+    color: #89b4fa;
+    font-weight: bold;
+}
+
+/* Right island — group them together */
+#cpu          { border-radius: 12px 0 0 12px; margin-right: 0; padding-right: 8px; }
+#memory       { border-radius: 0;             margin: 6px 0; padding: 4px 8px; }
+#battery      { border-radius: 0;             margin: 6px 0; padding: 4px 8px; }
+#network      { border-radius: 0;             margin: 6px 0; padding: 4px 8px; }
+#pulseaudio   { border-radius: 0 12px 12px 0; margin-right: 12px; padding-left: 8px; }
+
+#workspaces button {
+    color: #6c7086;
+    padding: 0 6px;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #6495ED;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: #313244;
+    border-radius: 8px;
+}
+
+#battery.warning  { color: #f9e2af; }
+#battery.critical { color: #f38ba8; }

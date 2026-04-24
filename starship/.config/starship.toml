@@ -1,0 +1,4 @@
+[directory]
+style = "#6495ED"
+truncation_length = 3
+truncate_to_repo = false

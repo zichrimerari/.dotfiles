@@ -1,0 +1,118 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+" --- Basic Settings ---
+let mapleader = " "
+set scrolloff=12
+set incsearch
+set number relativenumber
+"" set clipboard+=unnamed      " Sync with OS clipboard
+set NERDTree
+set soft wrap
+
+" --- Enable IdeaVim Internal Plugins ---
+set surround                " Emulates vim-surround
+set commentary              " Emulates vim-commentary (gcc to comment)
+set highlightedyank         " Highlights pasted text
+set ideajoin                " Better joining of lines
+""add Nerdtree
+
+" --- Conflict Resolution (The "Secret Sauce") ---
+sethandler <C-j> a:vim
+sethandler <C-k> a:vim
+sethandler <C-h> a:vim
+sethandler <C-l> a:vim
+sethandler <C-t> a:vim
+sethandler <C-\> a:vim
+
+" --- Window Movement  ---
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" --- Tab Navigation ---
+nnoremap gt :action NextTab<CR>
+nnoremap gT :action PreviousTab<CR>
+nnoremap <Leader>x :action CloseContent<CR>
+nnoremap <Leader>X :action CloseAllToTheLeft<CR>
+
+" --- Project & Files ---
+nnoremap <Leader>pv :action ActivateProjectToolWindow<CR>
+nnoremap <Leader>l :action SelectInProjectView<CR>
+nnoremap <Leader>n :action NewProject<CR>
+nnoremap <Leader>b :action ShowNavBar<CR>
+
+" --- Split Management ---
+nnoremap <Leader>sh :action SplitHorizontally<CR>
+nnoremap <Leader>sv :action SplitVertically<CR>
+nnoremap <Leader>ha :action HideAllWindows<CR>
+nnoremap <Leader>z :action MaximizeEditorInSplit<CR>
+
+" --- Terminal & Focus ---
+nnoremap <C-t> :action ActivateTerminalToolWindow<CR>
+" Note: Moving OUT of terminal usually requires IDE setting override, 
+" but this attempts to toggle focus back to editor:
+"" tnoremap <\\> :action Terminal.MoveToEditor<CR>
+nnoremap <Leader>t :action Terminal.OpenInTerminal<CR>
+
+" --- Code Actions ---
+nnoremap <Leader>f :action ReformatCode<CR>
+nnoremap <Leader>sw :action SurroundWith<CR>
+nnoremap <C-z> :action ToggleDistractionFreeMode<CR>
+
+" --- Tool Windows ---
+nnoremap <Leader>db :action ActivateDatabaseToolWindow<CR>
+nnoremap <Leader>td :action ActivateTODOToolWindow<CR>
+
+" Map 'ga' to Show Intentions (Alt+Enter)
+nmap ga <Action>(ShowIntentionActions)
+
+" Jump to next/previous error or warning
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
+
+" --- Utilities ---
+" Use Q for formatting (Standard Vim trick)
+noremap Q gq
+" Reload config easily
+nnoremap <Leader>rr :source ~/.ideavimrc<CR>
+noremap <Leader>rc :e ~/.ideavimrc<CR>
+
+nnoremap <Leader><Space> o<Esc>k
+nnoremap <Leader>z :action MaximizeEditorInSplit<CR>
+nnoremap <Leader>w :set wrap!<CR>
+"" using IntelliJ soft wrap toggle
+"" nnoremap <Leader>w :action EditorToggleUseSoftWraps<CR>
+
+" Yank to system clipboard
+nnoremap <Leader>y "+y
+vnoremap <Leader>y "+y
+
+" Yank entire line to system clipboard
+nnoremap <Leader>Y "+Y
+
+" Paste from system clipboard
+nnoremap <Leader>p "+p
+nnoremap <Leader>P "+P
+vnoremap <Leader>p "+p
+vnoremap <Leader>P "+P
+
+" Quick activation - Must have ace jump installed
+map <Leader>s :action AceAction<CR>
+"" map <Leader>w :action AceWordAction<CR>
+map <Leader>l :action AceLineAction<CR>
+
+" endpoints 
+nnoremap <C-e> :action ActivateEndpointsToolWindow<CR>
+
+" projects
+nnoremap <leader>po :action ManageRecentProjects<CR>
+"nnoremap <leader>pn :action NextProject<CR>
+"nnoremap <leader>pp :action PreviousProject<CR>
+"nnoremap <leader>pe :action ActivateProjectToolWindow<CR>
+"nnoremap <leader>pf :action SelectInProjectView<CR>
+
+"NERDTree
