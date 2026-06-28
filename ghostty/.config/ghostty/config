@@ -8,24 +8,21 @@ bold-is-bright = true
 font-thicken = true
 
 # --- Window Look ---
-window-decoration = none
+#window-decoration = none
 window-padding-x = 12
 window-padding-y = 12
 
 #--- theme ---
-#theme = "Dracula+"
-#theme = "AtomOneLight"
-#theme = "carbonfox"
-#theme="catppuccin-mocha"
-#theme = "Adwaita"
 theme = "gruber-darker"
-background=000000
+#theme="arcoiris"
+#theme="Argonaut"
+#background=000000
 keybind = alt+enter=toggle_fullscreen
 
-#command = /bin/bash
+#command = /bin/bash0
 keybind = alt+b=new_window
 
-#background-opacity=0.98
+#background-opacity=0.8
 #background-blur =true
 #background-blur-radius=15
 

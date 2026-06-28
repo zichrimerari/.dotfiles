@@ -8,10 +8,11 @@ local config = wezterm.config_builder()
 config.color_scheme = "Gruber (base16)" -- "Gruber (base16)"
 
 --Font
-config.font = wezterm.font("Iosevka Nerd Font", { weight ="Medium" })
-config.font_size = 11.5 -- 11.5 for iosevka
+config.font = wezterm.font("Iosevka Nerd Font", { weight = 600 })
+config.font_size = 13 -- 11.5 for iosevka
 config.line_height = 1.0
 config.automatically_reload_config = true
+config.background=000000
 
 -- Linux rendering tweaks (replacing Windows-specific freetype settings)
 config.front_end = "OpenGL"
