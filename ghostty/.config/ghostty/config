@@ -19,7 +19,7 @@ window-height= 34
 theme = "Gruber Darker"
 #theme="arcoiris"
 #theme="Argonaut"
-#background=000000
+background=000000
 keybind = alt+enter=toggle_fullscreen
 
 #command = /bin/bash0
